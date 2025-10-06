@@ -22,13 +22,14 @@ import CategoryIcon from "@mui/icons-material/Category";
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleDrawerToggle = () => {
+  const handleDrawerToggle: any = () => {
     setMobileOpen(!mobileOpen);
   };
 
   const navItems = [
     { label: "Home", href: "/", icon: <HomeIcon /> },
     { label: "Crud Product", href: "/products", icon: <CategoryIcon /> },
+    { label: "Category", href: "/categories", icon: <CategoryIcon /> },
   ];
 
   const drawer = (

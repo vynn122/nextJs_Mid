@@ -73,7 +73,7 @@ const ProductPage = () => {
   });
   const [totalProducts, setTotalProducts] = useState(0);
 
-  const [page, setPage] = useState(0); // current page (0-indexed for MUI)
+  const [page, setPage] = useState(0);
 
   const [form, setForm] = useState<Omit<Product, "id" | "category">>({
     name: "",
@@ -239,7 +239,7 @@ const ProductPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-8">
       <Snackbar
         open={snackbar.open}
-        autoHideDuration={3000} // auto close after 3 seconds
+        autoHideDuration={3000}
         onClose={() => setSnackbar({ ...snackbar, open: false })}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
@@ -358,6 +358,9 @@ const ProductPage = () => {
                     onChange={(e) =>
                       setFilter({ ...filter, category: e.target.value })
                     }
+                    sx={{
+                      borderRadius: 3,
+                    }}
                   >
                     <MenuItem value="">All</MenuItem>
                     {categories.map((cat) => (
@@ -382,11 +385,15 @@ const ProductPage = () => {
                   Filter
                 </Button>
                 <Button
-                  variant="text"
+                  color="error"
+                  variant="outlined"
                   startIcon={<Clear />}
                   onClick={() => {
                     setFilter({ ...filter, txt_search: "", category: "" });
                     setPage(0);
+                  }}
+                  sx={{
+                    borderRadius: 3,
                   }}
                 >
                   Clear
